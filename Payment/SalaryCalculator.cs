@@ -43,6 +43,5 @@ namespace Payment
                 TotalPay = regularPay + overtimePay
             };
         }
-
     }
 }

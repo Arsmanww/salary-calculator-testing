@@ -1,4 +1,6 @@
-﻿namespace Payment
+﻿using System.Globalization;
+
+namespace Payment
 {
     internal class Program
     {
@@ -9,14 +11,15 @@
             while (true)
             {
                 Console.Write("Введите количество отработанных часов за день (или exit): ");
-                string input = Console.ReadLine();
+                string hoursWorked = Console.ReadLine();
 
-                if (input.Trim().ToLower() == "exit")
+                if (hoursWorked.Trim().ToLower() == "exit")
                     break;
 
-
                 // БАГ: используется int.TryParse вместо double.TryParse()
-                if (!int.TryParse(input, out int hours))
+                // if (!double.TryParse(hoursWorked, out double hours)) было
+
+                if (!double.TryParse(hoursWorked.Replace(',', '.'), out double hours))
                 {
                     Console.WriteLine("Ошибка! Введите количество часов числом или команду exit\n");
                     continue;
